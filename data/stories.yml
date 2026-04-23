@@ -11,6 +11,11 @@ stories:
       - sabor_pizza: calabresa
       - tamanho_pizza: grande
       - quantidade: 1
+  - action: pizza_form
+  - active_loop: pizza_form
+  - slot_was_set:
+    - requested_slot: null
+  - active_loop: null
   - action: action_resumo_pedido
   - intent: confirmar_pedido
   - action: utter_confirmar_pedido
