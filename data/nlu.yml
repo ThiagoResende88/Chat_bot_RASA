@@ -1,0 +1,85 @@
+version: "3.1"
+
+nlu:
+- intent: saudacao
+  examples: |
+    - i ae
+    - olá
+    - bom dia
+    - boa noite
+    - boa tarde
+    - oi
+    - salve
+    - opa
+    
+
+- intent: despedida
+  examples: |
+    - tchau
+    - adeus
+    - falou
+    - até logo
+    - valeu
+
+- intent: agradecer
+  examples: |
+    - muito obrigado
+    - valeu
+    - muito obrigada
+   
+
+- intent: ver_cardapio
+  examples: |
+    - quero ver o cardápio
+    - me mostra o cardápio
+    - o que vocês possuem?
+    - o que vocês têm?
+    - quais sabores vocês vendem
+    - tem o quê?
+    - quais são as opções
+
+- intent: pedir_pizza
+  examples: |
+    - quero uma pizza de [calabresa](sabor_pizza)
+    - me vê uma [margherita](sabor_pizza) [grande](tamanho_pizza)
+    - quero [2](quantidade) pizzas de [presunto](sabor_pizza) [média](tamanho_pizza)
+    - quero uma pizza
+    - quero fazer um pedido de uma pizza
+
+- intent: informar_sabor
+  examples: |
+    - pizza [calabresa](sabor_pizza)
+    - quero [margherita](sabor_pizza)
+    - de [mussarela](sabor_pizza)
+
+- intent: informar_tamanho
+  examples: |
+    - pizza [pequena](tamanho_pizza)
+    - uma [média](tamanho_pizza)
+    - quero uma pizza [grande](tamanho_pizza)
+    - pode ser [pequena](tamanho_pizza)
+
+- intent: pedir_bebida
+  examples: |
+    - quero um [refrigerante](bebida)
+    - quero adicionar um [suco](bebida)
+
+- intent: confirmar_pedido
+  examples: |
+    - é isso mesmo
+    - pode confirmar
+    - pode fechar
+    - só isso
+
+- intent: cancelar_pedido
+  examples: |
+    - mudei de ideia
+    - cancela o pedido
+    - cancela tudo
+    - não vou querer mais
+
+  
+- intent: informar_quantidade
+  examples: |
+    - quero [duas](quantidade) pizzas
+    - quero [2](quantidade) pizzas    

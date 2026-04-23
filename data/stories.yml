@@ -1,0 +1,22 @@
+version: "3.1"
+
+stories:
+
+- story: pedido completo com sabor e tamanho
+  steps:
+  - intent: saudacao
+  - action: utter_saudacao
+  - intent: pedir_pizza
+    entities:
+      - sabor_pizza: calabresa
+      - tamanho_pizza: grande
+      - quantidade: 1
+  - action: action_resumo_pedido
+  - intent: confirmar_pedido
+  - action: utter_confirmar_pedido
+  - intent: despedida
+  - action: utter_despedida
+
+
+
+

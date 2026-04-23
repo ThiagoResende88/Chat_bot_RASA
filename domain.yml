@@ -1,0 +1,126 @@
+version: "3.1"
+
+intents:
+  - saudacao
+  - despedida
+  - agradecer
+  - pedir_pizza
+  - ver_cardapio
+  - informar_sabor
+  - informar_tamanho
+  - informar_quantidade
+  - pedir_bebida
+  - cancelar_pedido
+  - confirmar_pedido
+
+actions:
+  - action_resumo_pedido
+  
+entities:
+  - sabor_pizza
+  - tamanho_pizza
+  - bebida
+  - quantidade
+
+forms:
+  pizza_form:
+    required_slots:
+      - sabor_pizza
+      - tamanho_pizza
+      - quantidade
+
+slots:
+  sabor_pizza:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: sabor_pizza
+    
+  tamanho_pizza:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: tamanho_pizza
+
+  bebida:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: bebida
+
+  quantidade:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: quantidade
+
+
+responses:
+  utter_saudacao:
+  - text: "olá! Seja bem-vindo a pizzaria DSM! O que vai querer hoje???"
+
+  utter_ask_sabor_pizza:
+  - text: "Qual sabor da pizza você gostaria? Temos Calabresa, Margherita, Portuguesa e Mussarela."
+
+  utter_ask_tamanho_pizza:
+  - text: "Qual tamanho você prefere? Temos Pequena, Média ou Grande."
+
+  utter_ask_quantidade:
+  - text: "Quantas pizzas seriam?"
+
+  utter_despedida:
+  - text: "Obrigado pela preferência, volte sempre"
+
+
+  utter_cardapio:
+  - text: |
+      **CARDAPIO**
+
+      **PIZZAS:**
+      - Calabresa - P: R$25 | M: R$35 | G: R$45
+      - Margherita - P: R$25 | M: R$35 | G: R$45
+      - Portuguesa - P: R$25 | M: R$35 | G: R$45
+      - Mussarela - P: R$25 | M: R$35 | G: R$45
+      - Peporoni - P: R$35 | M: R$40 | G: R$55
+
+      **BEBIDAS**
+      - Refrigerante - R$5
+      - Suco - R$10
+      - Água - R$8
+
+      **Tamanhos:** Pequena(P), Média(M), Grande(G)
+
+  utter_perguntar_sabor:
+    - text: "Qual sabor da pizza você gostaria? Temos Calabresa, Marguerita, Protuguesa, Mussarela e Peperoni"
+
+  utter_perguntar_tamanho:
+    - text: "Qual tamanho? Pequena, média ou grande?"
+
+  utter_perguntar_quantidade:
+    - text: "Quantas unidades gostaria?"
+
+  utter_pedido_sabor_anotado:
+    - text: "Boa escolha, a pizza de {sabor_pizza} é uma delicia. Qual tamanho você quer?"
+
+  utter_bebida_anotada:
+    - text: "Anotado!! Uma {bebida}. Algo mais?"
+
+  utter_pedido_sabor_tamanho_anotado:
+    - text: "Quantas unidades deseja?"
+
+  utter_cancelar_pedido:
+    - text: "Tudo bem, pedido cancelado. Mudando de Ideia é só chamar" 
+  
+  utter_confirmar_pedido:
+    - text: "Pedido confirmado, entrega em 40 minutos"
+
+  utter_verificar_pedido:
+    - text: "{quantidade} pizzas de {sabor_pizza} {tamanho_pizza}. Confirma o pedido?"
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

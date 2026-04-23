@@ -1,0 +1,29 @@
+version: "3.1"
+
+rules:
+
+- rule: Sempre responder uma saudacao
+  steps:
+  - intent: saudacao
+  - action: utter_saudacao
+
+- rule: Sempre despedir
+  steps:
+  - intent: despedida
+  - action: utter_despedida
+
+- rule: Ativar formulário de pizza
+  steps:
+  - intent: pedir_pizza
+  - action: pizza_form
+  - active_loop: pizza_form
+
+- rule: Submeter formulário de pizza
+  condition:
+  - active_loop: pizza_form
+  steps:
+  - action: pizza_form
+  - active_loop: null
+  - slot_was_set:
+    - requested_slot: null
+  - action: action_resumo_pedido

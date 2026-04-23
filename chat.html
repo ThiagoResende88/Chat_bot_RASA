@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzaria DSM - Chatbot</title>
+    <style>
+        :root {
+            --primary-color: #e63946;
+            --secondary-color: #f1faee;
+            --bot-bubble: #ffffff;
+            --user-bubble: #a8dadc;
+            --text-color: #1d3557;
+            --bg-color: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 450px;
+            height: 90vh;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chat-header h2 { margin: 0; font-size: 1.2rem; }
+        .status-dot { width: 10px; height: 10px; background: #2ecc71; border-radius: 50%; border: 2px solid white; }
+
+        #messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background-image: url('https://www.transparenttextures.com/patterns/pinstripe.png');
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .msg-bubble {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 15px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            position: relative;
+            word-wrap: break-word;
+        }
+
+        .bot {
+            align-self: flex-start;
+            background-color: var(--bot-bubble);
+            color: var(--text-color);
+            border-bottom-left-radius: 2px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .user {
+            align-self: flex-end;
+            background-color: var(--user-bubble);
+            color: var(--text-color);
+            border-bottom-right-radius: 2px;
+        }
+
+        .input-area {
+            padding: 15px;
+            background: white;
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid #eee;
+        }
+
+        input {
+            flex: 1;
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            border-radius: 25px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus { border-color: var(--primary-color); }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+
+        button:hover { transform: scale(1.05); }
+
+        /* Estilo para o markdown simples que o Rasa envia */
+        .msg-bubble strong { color: var(--primary-color); }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="status-dot"></div>
+            <h2>Pizzaria DSM</h2>
+        </div>
+        <div id="messages">
+            <div class="msg-bubble bot">Olá! Sou o assistente da Pizzaria DSM. Como posso te ajudar hoje?</div>
+        </div>
+
+        <div class="input-area">
+            <input id="msg" type="text" placeholder="Digite seu pedido..." autocomplete="off" />
+            <button onclick="enviar()">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const RASA = "http://localhost:5005/webhooks/rest/webhook"
+        const box = document.getElementById("messages");
+        const inp = document.getElementById("msg");
+
+        function mostrar (texto, quem){
+            const div = document.createElement("div");
+            div.className = `msg-bubble ${quem}`;
+            
+            // Tratamento simples para quebras de linha e negrito do Rasa
+            const formatado = texto.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            div.innerHTML = formatado;
+            
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        async function enviar(){
+            const texto = inp.value.trim();
+            if (!texto) return;
+            
+            mostrar (texto, "user");
+            inp.value ="";
+
+            try{
+                const res = await fetch (RASA,{
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ sender: "usuario_teste", message: texto})
+                });
+
+                const data = await res.json();
+
+                if(data.length === 0){
+                    mostrar("Desculpe, não entendi. Pode repetir?", "bot");
+                } else {
+                    data.forEach(r => {
+                        if (r.text) mostrar(r.text, "bot");
+                        if (r.image) {
+                            const img = document.createElement("img");
+                            img.src = r.image;
+                            img.style.maxWidth = "100%";
+                            box.appendChild(img);
+                        }
+                    });
+                }
+
+            } catch (err) {
+                mostrar("Erro: Verifique se o Rasa está rodando com o comando <code>rasa run --enable-api --cors '*'</code>", "bot")
+            }
+        }
+        inp.addEventListener("keydown", e => { if (e.key ==="Enter") enviar();});
+    </script>
+</body>
+</html>

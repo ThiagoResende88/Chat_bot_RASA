@@ -1,0 +1,8 @@
+venv/
+.rasa/
+models/
+tests/results/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.env
