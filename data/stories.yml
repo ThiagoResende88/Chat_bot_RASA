@@ -13,9 +13,9 @@ stories:
       - quantidade: 1
   - action: pizza_form
   - active_loop: pizza_form
+  - active_loop: null
   - slot_was_set:
     - requested_slot: null
-  - active_loop: null
   - action: action_resumo_pedido
   - intent: confirmar_pedido
   - action: utter_confirmar_pedido
