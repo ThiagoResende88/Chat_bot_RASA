@@ -2,26 +2,52 @@ version: "3.1"
 
 stories:
 
-- story: pedido completo com sabor e tamanho
+- story: Fluxo de dúvida sobre ponto e despedida
   steps:
   - intent: saudacao
   - action: utter_saudacao
-  - intent: pedir_pizza
-    entities:
-      - sabor_pizza: calabresa
-      - tamanho_pizza: grande
-      - quantidade: 1
-  - action: pizza_form
-  - active_loop: pizza_form
-  - active_loop: null
-  - slot_was_set:
-    - requested_slot: null
-  - action: action_resumo_pedido
-  - intent: confirmar_pedido
-  - action: utter_confirmar_pedido
+  - intent: duvida_ponto
+  - action: utter_duvida_ponto
+  - intent: agradecer
+  - action: utter_agradecer
   - intent: despedida
   - action: utter_despedida
 
+- story: Fluxo de abertura de chamado completo
+  steps:
+  - intent: saudacao
+  - action: utter_saudacao
+  - intent: abrir_chamado
+  - action: suporte_form
+  - active_loop: suporte_form
+  - slot_was_set:
+    - requested_slot: nome
+  - intent: informar_nome
+  - action: suporte_form
+  - slot_was_set:
+    - requested_slot: email
+  - intent: informar_email
+  - action: suporte_form
+  - slot_was_set:
+    - requested_slot: tipo_problema
+  - intent: abrir_chamado
+  - action: suporte_form
+  - slot_was_set:
+    - requested_slot: descricao
+  - intent: informar_descricao
+  - action: suporte_form
+  - active_loop: null
+  - slot_was_set:
+    - requested_slot: null
+  - action: action_resumo_chamado
 
-
-
+- story: Dúvida sobre biometria e depois geofencing
+  steps:
+  - intent: saudacao
+  - action: utter_saudacao
+  - intent: duvida_biometria
+  - action: utter_duvida_biometria
+  - intent: duvida_geofencing
+  - action: utter_duvida_geofencing
+  - intent: agradecer
+  - action: utter_agradecer

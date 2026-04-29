@@ -4,122 +4,101 @@ intents:
   - saudacao
   - despedida
   - agradecer
-  - pedir_pizza
-  - ver_cardapio
-  - informar_sabor
-  - informar_tamanho
-  - informar_quantidade
-  - pedir_bebida
-  - cancelar_pedido
-  - confirmar_pedido
+  - duvida_ponto
+  - duvida_biometria
+  - duvida_geofencing
+  - ver_historico
+  - problema_login
+  - abrir_chamado
+  - informar_nome
+  - informar_email
+  - informar_descricao
 
-actions:
-  - action_resumo_pedido
-  
 entities:
-  - sabor_pizza
-  - tamanho_pizza
-  - bebida
-  - quantidade
+  - nome
+  - email
+  - tipo_problema
+  - descricao
 
 forms:
-  pizza_form:
+  suporte_form:
     required_slots:
-      - sabor_pizza
-      - tamanho_pizza
-      - quantidade
+      - nome
+      - email
+      - tipo_problema
+      - descricao
 
 slots:
-  sabor_pizza:
+  nome:
     type: text
     influence_conversation: true
     mappings:
       - type: from_entity
-        entity: sabor_pizza
+        entity: nome
     
-  tamanho_pizza:
+  email:
     type: text
     influence_conversation: true
     mappings:
       - type: from_entity
-        entity: tamanho_pizza
+        entity: email
 
-  bebida:
+  tipo_problema:
     type: text
     influence_conversation: true
     mappings:
       - type: from_entity
-        entity: bebida
+        entity: tipo_problema
 
-  quantidade:
+  descricao:
     type: text
     influence_conversation: true
     mappings:
       - type: from_entity
-        entity: quantidade
-
+        entity: descricao
 
 responses:
   utter_saudacao:
-  - text: "olá! Seja bem-vindo a pizzaria DSM! O que vai querer hoje???"
-
-  utter_ask_sabor_pizza:
-  - text: "Qual sabor da pizza você gostaria? Temos Calabresa, Margherita, Portuguesa e Mussarela."
-
-  utter_ask_tamanho_pizza:
-  - text: "Qual tamanho você prefere? Temos Pequena, Média ou Grande."
-
-  utter_ask_quantidade:
-  - text: "Quantas pizzas seriam?"
+  - text: "Olá! Sou o assistente virtual do GeoPonto. Como posso te ajudar hoje? Posso tirar dúvidas sobre o registro de ponto, biometria facial, geofencing ou abrir um chamado de suporte."
 
   utter_despedida:
-  - text: "Obrigado pela preferência, volte sempre"
+  - text: "Obrigado por utilizar o suporte do GeoPonto. Até logo!"
 
+  utter_agradecer:
+  - text: "Disponha! Se precisar de mais alguma coisa, estarei aqui."
 
-  utter_cardapio:
-  - text: |
-      **CARDAPIO**
+  utter_duvida_ponto:
+  - text: "Para registrar o ponto, você deve abrir o app mobile, fazer login e clicar no botão 'Registrar Ponto'. Lembre-se que é necessário estar dentro do raio de 50 metros do local de trabalho e passar pela biometria facial."
 
-      **PIZZAS:**
-      - Calabresa - P: R$25 | M: R$35 | G: R$45
-      - Margherita - P: R$25 | M: R$35 | G: R$45
-      - Portuguesa - P: R$25 | M: R$35 | G: R$45
-      - Mussarela - P: R$25 | M: R$35 | G: R$45
-      - Peporoni - P: R$35 | M: R$40 | G: R$55
+  utter_duvida_biometria:
+  - text: "A biometria facial é utilizada como segundo fator de autenticação (2FA) para garantir que é realmente você quem está batendo o ponto. Ela deve ter uma acurácia superior a 80% para validar o registro."
 
-      **BEBIDAS**
-      - Refrigerante - R$5
-      - Suco - R$10
-      - Água - R$8
+  utter_duvida_geofencing:
+  - text: "O Geofencing é uma cerca virtual que valida se você está no local correto para bater o ponto. No GeoPonto, você precisa estar em um raio de 50 metros das coordenadas cadastradas pela sua empresa."
 
-      **Tamanhos:** Pequena(P), Média(M), Grande(G)
+  utter_ver_historico:
+  - text: "Você pode visualizar seu histórico de registros no 'Espelho de Ponto' dentro do menu do aplicativo mobile."
 
-  utter_perguntar_sabor:
-    - text: "Qual sabor da pizza você gostaria? Temos Calabresa, Marguerita, Protuguesa, Mussarela e Peperoni"
+  utter_problema_login:
+  - text: "Se estiver com problemas de login, verifique se sua senha está correta. Caso o erro persista na biometria facial, procure o RH da sua empresa para recadastrar sua face ou resetar sua senha."
 
-  utter_perguntar_tamanho:
-    - text: "Qual tamanho? Pequena, média ou grande?"
+  utter_ask_nome:
+  - text: "Para abrir um chamado, primeiro me diga o seu nome completo."
 
-  utter_perguntar_quantidade:
-    - text: "Quantas unidades gostaria?"
+  utter_ask_email:
+  - text: "Qual o seu e-mail corporativo?"
 
-  utter_pedido_sabor_anotado:
-    - text: "Boa escolha, a pizza de {sabor_pizza} é uma delicia. Qual tamanho você quer?"
+  utter_ask_tipo_problema:
+  - text: "Qual o tipo do seu problema? (Ex: Login, Biometria, Localização, Outros)"
 
-  utter_bebida_anotada:
-    - text: "Anotado!! Uma {bebida}. Algo mais?"
+  utter_ask_descricao:
+  - text: "Por favor, descreva brevemente o que está acontecendo."
 
-  utter_pedido_sabor_tamanho_anotado:
-    - text: "Quantas unidades deseja?"
+  utter_chamado_confirmado:
+  - text: "Obrigado, {nome}. Seu chamado sobre '{tipo_problema}' foi registrado com sucesso. Nossa equipe entrará em contato pelo e-mail {email} em breve."
 
-  utter_cancelar_pedido:
-    - text: "Tudo bem, pedido cancelado. Mudando de Ideia é só chamar" 
-  
-  utter_confirmar_pedido:
-    - text: "Pedido confirmado, entrega em 40 minutos"
-
-  utter_verificar_pedido:
-    - text: "{quantidade} pizzas de {sabor_pizza} {tamanho_pizza}. Confirma o pedido?"
+actions:
+  - action_resumo_chamado
 
 session_config:
   session_expiration_time: 60

@@ -12,18 +12,43 @@ rules:
   - intent: despedida
   - action: utter_despedida
 
-- rule: Ativar formulário de pizza
+- rule: Responder dúvida sobre registro de ponto
   steps:
-  - intent: pedir_pizza
-  - action: pizza_form
-  - active_loop: pizza_form
+  - intent: duvida_ponto
+  - action: utter_duvida_ponto
 
-- rule: Submeter formulário de pizza
-  condition:
-  - active_loop: pizza_form
+- rule: Responder dúvida sobre biometria
   steps:
-  - action: pizza_form
+  - intent: duvida_biometria
+  - action: utter_duvida_biometria
+
+- rule: Responder dúvida sobre geofencing
+  steps:
+  - intent: duvida_geofencing
+  - action: utter_duvida_geofencing
+
+- rule: Responder como ver histórico
+  steps:
+  - intent: ver_historico
+  - action: utter_ver_historico
+
+- rule: Responder sobre problema de login
+  steps:
+  - intent: problema_login
+  - action: utter_problema_login
+
+- rule: Ativar formulário de suporte
+  steps:
+  - intent: abrir_chamado
+  - action: suporte_form
+  - active_loop: suporte_form
+
+- rule: Submeter formulário de suporte
+  condition:
+  - active_loop: suporte_form
+  steps:
+  - action: suporte_form
   - active_loop: null
   - slot_was_set:
     - requested_slot: null
-  - action: action_resumo_pedido
+  - action: action_resumo_chamado

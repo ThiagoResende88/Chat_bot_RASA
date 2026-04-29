@@ -11,7 +11,8 @@ nlu:
     - oi
     - salve
     - opa
-    
+    - Preciso de ajuda
+    - suporte por favor
 
 - intent: despedida
   examples: |
@@ -20,66 +21,80 @@ nlu:
     - falou
     - até logo
     - valeu
+    - encerrar
 
 - intent: agradecer
   examples: |
     - muito obrigado
     - valeu
     - muito obrigada
-   
+    - entendi, obrigado
+    - ajudou bastante
 
-- intent: ver_cardapio
+- intent: duvida_ponto
   examples: |
-    - quero ver o cardápio
-    - me mostra o cardápio
-    - o que vocês possuem?
-    - o que vocês têm?
-    - quais sabores vocês vendem
-    - tem o quê?
-    - quais são as opções
+    - como bato o ponto?
+    - como registrar meu ponto?
+    - onde clico para bater o ponto?
+    - não sei como registrar minha jornada
+    - qual o procedimento para o ponto?
 
-- intent: pedir_pizza
+- intent: duvida_biometria
   examples: |
-    - quero uma pizza de [calabresa](sabor_pizza)
-    - me vê uma [margherita](sabor_pizza) [grande](tamanho_pizza)
-    - quero [2](quantidade) pizzas de [presunto](sabor_pizza) [média](tamanho_pizza)
-    - quero uma pizza
-    - quero fazer um pedido de uma pizza
+    - como funciona a biometria?
+    - por que precisa de biometria facial?
+    - o que é biometria facial?
+    - minha cara não está sendo reconhecida
+    - a biometria é obrigatória?
 
-- intent: informar_sabor
+- intent: duvida_geofencing
   examples: |
-    - pizza [calabresa](sabor_pizza)
-    - quero [margherita](sabor_pizza)
-    - de [mussarela](sabor_pizza)
+    - o que é geofencing?
+    - o que é o raio de 50 metros?
+    - por que preciso estar perto do trabalho?
+    - não consigo bater ponto de casa?
+    - geolocalização obrigatória?
 
-- intent: informar_tamanho
+- intent: ver_historico
   examples: |
-    - pizza [pequena](tamanho_pizza)
-    - uma [média](tamanho_pizza)
-    - quero uma pizza [grande](tamanho_pizza)
-    - pode ser [pequena](tamanho_pizza)
+    - quero ver meu histórico
+    - como vejo meus pontos anteriores?
+    - onde fica o espelho de ponto?
+    - quero ver minhas faltas
+    - relatório de horas
 
-- intent: pedir_bebida
+- intent: problema_login
   examples: |
-    - quero um [refrigerante](bebida)
-    - quero adicionar um [suco](bebida)
+    - não consigo entrar no app
+    - esqueci minha senha
+    - erro ao fazer login
+    - login inválido
+    - minha conta está bloqueada
 
-- intent: confirmar_pedido
+- intent: abrir_chamado
   examples: |
-    - é isso mesmo
-    - pode confirmar
-    - pode fechar
-    - só isso
+    - quero abrir um chamado
+    - preciso de suporte técnico
+    - falar com um atendente
+    - registrar um problema
+    - abrir um ticket
 
-- intent: cancelar_pedido
+- intent: informar_nome
   examples: |
-    - mudei de ideia
-    - cancela o pedido
-    - cancela tudo
-    - não vou querer mais
+    - meu nome é [Thiago Resende](nome)
+    - sou o [Gustavo Santos](nome)
+    - pode colocar [Wilton](nome)
+    - [Danilo Benedetti](nome)
 
-  
-- intent: informar_quantidade
+- intent: informar_email
   examples: |
-    - quero [duas](quantidade) pizzas
-    - quero [2](quantidade) pizzas    
+    - meu e-mail é [thiago@geoponto.com](email)
+    - [contato@empresa.com.br](email)
+    - [gustavo@gmail.com](email)
+
+- intent: informar_descricao
+  examples: |
+    - [o gps não funciona](descricao)
+    - [minha biometria está dando erro sempre](descricao)
+    - [quero mudar minha senha](descricao)
+    - [o app fecha sozinho](descricao)

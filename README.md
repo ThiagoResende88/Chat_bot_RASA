@@ -1,30 +1,30 @@
-# 🍕 Pizzaria DSM - Chatbot (Rasa)
+# 📍 GeoPonto - Chatbot de Suporte (Rasa)
 
-Este é um projeto de chatbot desenvolvido utilizando o framework **Rasa** para automatizar o atendimento de uma pizzaria. O bot é capaz de apresentar o cardápio, processar pedidos de pizza (sabor, tamanho e quantidade) e calcular o valor total utilizando ações personalizadas.
+Este é um projeto de chatbot desenvolvido utilizando o framework **Rasa** para automatizar o suporte técnico e tirar dúvidas de usuários do sistema **GeoPonto** (Controle de Ponto por Geolocalização).
 
 ## 🚀 Funcionalidades
 
-- **Saudação e Despedida:** Interação amigável com o usuário.
-- **Exibição de Cardápio:** Apresenta os sabores disponíveis e a tabela de preços.
-- **Sistema de Pedidos (Forms):** Utiliza formulários inteligentes para garantir que o sabor, o tamanho e a quantidade sejam informados.
-- **Cálculo de Preço Automático:** Uma Action customizada em Python processa o pedido e retorna o valor total baseado em uma tabela de preços interna.
-- **Interface Web:** Inclui um arquivo `chat.html` para integração e teste visual.
+- **Saudação e FAQ:** Responde dúvidas comuns sobre registro de ponto, biometria facial e geofencing.
+- **Dúvidas de Negócio:** Explica o funcionamento do raio de 50 metros e a necessidade de 2FA.
+- **Sistema de Chamados (Forms):** Coleta informações do usuário (nome, e-mail, tipo de problema e descrição) para registrar um ticket de suporte.
+- **Confirmação de Chamado:** Uma Action customizada em Python processa os dados do formulário e confirma o registro.
+- **Interface Web Personalizada:** Interface azulada seguindo a identidade visual do GeoPonto para testes integrados.
 
 ## 📁 Estrutura do Projeto
 
 ```text
 trabalho 1ºBi/
 ├── actions/
-│   └── actions.py          # Lógica de cálculo de preços (Python)
+│   └── actions.py          # Lógica de resumo de chamados (Python)
 ├── data/
-│   ├── nlu.yml            # Exemplos de treinamento de intenções
-│   ├── rules.yml          # Regras de negócio e diálogos curtos
-│   └── stories.yml        # Exemplos de fluxos de conversa
-├── chat.html              # Interface de chat para o navegador
-├── config.yml             # Configurações do pipeline de NLP do Rasa
-├── domain.yml             # Definição de intents, entities, slots e responses
-├── endpoints.yml          # Configuração dos endpoints (Action Server)
-└── credentials.yml        # Credenciais para conectores (Socket.io, etc)
+│   ├── nlu.yml            # Exemplos de treinamento (Intents de suporte)
+│   ├── rules.yml          # Regras para FAQs e ativação de formulário
+│   └── stories.yml        # Fluxos de conversação típicos
+├── chat.html              # Interface de chat temática GeoPonto
+├── config.yml             # Configurações do pipeline de NLP
+├── domain.yml             # Domínio: intents, entities, slots e responses
+├── endpoints.yml          # Configuração do Action Server
+└── credentials.yml        # Credenciais para conectores
 ```
 
 ## 🛠️ Tecnologias Utilizadas
@@ -36,7 +36,7 @@ trabalho 1ºBi/
 ## 📖 Como Executar
 
 ### 1. Requisitos
-Certifique-se de ter o Rasa instalado no seu ambiente Python:
+Certifique-se de ter o Rasa instalado:
 ```bash
 pip install rasa
 ```
@@ -48,25 +48,17 @@ rasa train
 ```
 
 ### 3. Iniciar o Servidor de Ações
-Em um terminal separado, inicie o servidor que calcula os preços:
+Em um terminal separado, inicie o servidor de ações:
 ```bash
 rasa run actions
 ```
 
 ### 4. Iniciar o Bot
-Você pode testar pelo terminal:
-```bash
-rasa shell
-```
-Ou iniciar o servidor para uso com o `chat.html`:
+Para testar pela interface web:
 ```bash
 rasa run --cors "*" --enable-api
 ```
-
-## 🍕 Sabores e Preços (Exemplos)
-O bot possui uma tabela de preços interna para:
-- **Calabresa, Margherita, Portuguesa e Mussarela.**
-- Tamanhos: **Pequena, Média e Grande.**
+Em seguida, abra o arquivo `chat.html` no seu navegador.
 
 ---
-*Projeto desenvolvido para a disciplina de Processamento de Linguagem Natural (PLN).*
+*Projeto adaptado para o ecossistema GeoPonto como parte da disciplina de PLN.*
